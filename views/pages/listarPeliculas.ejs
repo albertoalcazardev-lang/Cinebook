@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <%- include('../sections/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include ('../sections/menu'); %>
+            <h1>CineBook</h1>
+
+            <div class="row mt-5">
+            <div class="col-2"></div>
+            <div class="col-8">
+                <a class="btn btn-primary" href="/insertarPelicula">
+                    Nueva película
+                </a>
+                <div class="card-header">
+                    <h1>Listado de películas</h1>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Título</th>
+                                <th>Género</th>
+                                <th>Año</th>
+                                <th>Editar</th>
+                                <th>Eliminar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <%
+                                peliculas.forEach((pelicula) => {
+                                    %>
+                                    <tr class="align-middle">
+                                        <td><%=pelicula.idPelicula%></td>
+                                        <td><%=pelicula.tituloPelicula%></td>
+                                        <td><%=pelicula.generoPelicula%></td>
+                                        <td><%=pelicula.anioPelicula%></td>
+                                        <td>
+                                            <a class="btn btn-warning"
+                                                href="/buscarPelicula/<%=pelicula.idPelicula %>">
+                                                Editar
+                                            </a>
+                                        </td>
+
+                                         <td>
+                                            <a class="btn btn-danger"
+                                                href="/eliminarPelicula/<%=pelicula.idPelicula %>">
+                                                Eliminar
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <%
+                                })
+                                %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            </div>
+
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../sections/footer'); %>
+    </footer>
+</body>
+</html>
