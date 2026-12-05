@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../sections/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../sections/menu'); %>
+            <h1>CineBook</h1>
+
+            <div class="row mt-5">
+                <div class="col-2"></div>
+                <div class="col-8">
+                    <form action="/guardarPelicula" method="post">
+                        <div class="card">
+                            <div class="card-header">
+                                <h1>Insertar película</h1>
+                            </div>
+                            <div class="card-body">
+                                <input type="text" required class="form-control" name="tituloPelicula" id="tituloPelicula" placeholder="Título de la película"/><p></p>
+                                <input type="text" required class="form-control" name="generoPelicula" id="generoPelicula" placeholder="Género de la película"/><p></p>
+                                <input type="number" required class="form-control" name="anioPelicula" id="anioPelicula" placeholder="Año de estreno"/><p></p>
+                            </div>
+                            <div class="card-footer">
+                                <a class="btn btn-secondary" href="/listarPeliculas">Cancelar</a>
+                                <button class="btn btn-primary" type="submit">
+                                    Guardar película
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../sections/footer'); %>
+    </footer>
+</body>
+</html>
